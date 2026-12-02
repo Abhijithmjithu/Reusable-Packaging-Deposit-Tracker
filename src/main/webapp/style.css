@@ -1,0 +1,1043 @@
+/* =====================================================
+   REUSABLE PACKAGING TRACKER
+   GOLDEN HARVEST THEME
+===================================================== */
+
+/* =====================================================
+   1. COLOR VARIABLES
+===================================================== */
+:root {
+	--primary: #E9A817;
+	--primary-light: #F6C85F;
+	--primary-dark: #C68A08;
+	--green: #244B36;
+	--green-dark: #1D3D2C;
+	--green-light: #E6F0E7;
+	--background: #F8F5EC;
+	--white: #FFFFFF;
+	--text: #343A35;
+	--text-light: #77766D;
+	--border: #E8E3D7;
+	--success: #287A4B;
+	--success-bg: #E5F3E9;
+	--danger: #C94A4A;
+	--danger-bg: #FCE8E8;
+	--warning: #B7791F;
+	--warning-bg: #FFF4D6;
+	--shadow: 0 4px 15px rgba(36, 75, 54, 0.08);
+	--shadow-hover: 0 8px 22px rgba(36, 75, 54, 0.14);
+	--radius: 10px;
+}
+
+/* =====================================================
+   2. GENERAL STYLES
+===================================================== */
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: Arial, Helvetica, sans-serif;
+	background-color: var(--background);
+	color: var(--text);
+	font-size: 15px;
+}
+
+h1, h2, h3, h4, h5 {
+	color: var(--green);
+}
+
+a {
+	transition: all 0.25s ease;
+}
+
+/* =====================================================
+   3. HEADER
+===================================================== */
+.main-header {
+	background: var(--green);
+	color: var(--white);
+	box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.header-top {
+	padding: 20px 35px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.header-top h2 {
+	color: var(--white);
+	margin: 0;
+	font-size: 23px;
+	font-weight: 700;
+	letter-spacing: 0.3px;
+}
+
+.header-top h3 {
+	color: #F6D98A;
+	margin: 0;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+/* =====================================================
+   4. NAVIGATION BAR
+===================================================== */
+.navbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 5px;
+	padding: 10px 25px;
+	background-color: var(--green-dark);
+}
+
+.navbar a {
+	color: #FFFFFF;
+	text-decoration: none;
+	padding: 11px 16px;
+	border-radius: 6px;
+	font-size: 14px;
+	transition: all 0.25s ease;
+}
+
+.navbar a:hover {
+	background: linear-gradient(135deg, var(--primary-light), var(--primary));
+	color: var(--green);
+	transform: translateY(-2px);
+}
+
+.navbar .logout-btn {
+	margin-left: auto;
+	background-color: var(--danger);
+	color: white;
+}
+
+.navbar .logout-btn:hover {
+	background-color: #A83232;
+	color: white;
+}
+
+/* =====================================================
+   5. PAGE CONTENT
+===================================================== */
+.page-content {
+	max-width: 1200px;
+	width: 95%;
+	margin: 35px auto;
+	min-height: 55vh;
+}
+
+.page-content h2 {
+	margin-top: 0;
+	margin-bottom: 20px;
+	font-size: 24px;
+	color: var(--green);
+}
+
+/* =====================================================
+   6. COMMON CONTAINERS
+===================================================== */
+.form-container, .table-container, .receipt-container {
+	background: var(--white);
+	padding: 30px;
+	border-radius: 12px;
+	border: 1px solid var(--border);
+	box-shadow: var(--shadow);
+}
+
+.form-container, .dashboard-card, .report-card {
+	transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.form-container:hover {
+	box-shadow: var(--shadow-hover);
+}
+
+/* =====================================================
+   7. FORM ELEMENTS
+===================================================== */
+form {
+	width: 100%;
+}
+
+.form-group {
+	margin-bottom: 20px;
+}
+
+label {
+	display: block;
+	margin-bottom: 8px;
+	color: var(--green);
+	font-weight: 600;
+	font-size: 14px;
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="number"],
+	input[type="date"], input[type="tel"], input[type="search"], select,
+	textarea {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: 7px;
+	background-color: #FFFFFF;
+	color: var(--text);
+	font-family: inherit;
+	font-size: 14px;
+	outline: none;
+	transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(233, 168, 23, 0.17);
+}
+
+textarea {
+	resize: vertical;
+	min-height: 90px;
+}
+
+input::placeholder, textarea::placeholder {
+	color: #A5A49C;
+}
+
+/* =====================================================
+   8. RADIO BUTTONS AND CHECKBOXES
+===================================================== */
+input[type="radio"], input[type="checkbox"] {
+	accent-color: var(--primary-dark);
+	cursor: pointer;
+}
+
+.radio-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+.radio-group label {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-weight: normal;
+	cursor: pointer;
+}
+
+/* =====================================================
+   9. BUTTONS
+===================================================== */
+button, .submit-btn, input[type="submit"] {
+	background: linear-gradient(135deg, var(--primary-light), var(--primary));
+	color: var(--green);
+	border: none;
+	border-radius: 7px;
+	padding: 12px 22px;
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.25s ease;
+}
+
+button:hover, .submit-btn:hover, input[type="submit"]:hover {
+	background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+	transform: translateY(-2px);
+	box-shadow: 0 5px 12px rgba(198, 138, 8, 0.22);
+}
+
+button:active, .submit-btn:active, input[type="submit"]:active {
+	transform: translateY(0);
+}
+
+button:disabled, input[type="submit"]:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* =====================================================
+   10. DASHBOARD
+===================================================== */
+
+/* ==============================
+   DASHBOARD
+============================== */
+.dashboard-container {
+	max-width: 1200px;
+	width: 95%;
+	margin: 35px auto;
+}
+
+.dashboard-container h2 {
+	color: var(--green);
+	font-size: 25px;
+	margin-bottom: 25px;
+}
+
+.dashboard-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 22px;
+}
+
+.dashboard-card {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	min-height: 160px;
+	background: var(--white);
+	padding: 25px;
+	border-radius: 12px;
+	border: 1px solid var(--border);
+	box-shadow: var(--shadow);
+	text-align: center;
+	text-decoration: none;
+	color: inherit;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+	transform: translateY(-5px);
+	box-shadow: var(--shadow-hover);
+}
+
+.dashboard-card h3 {
+	color: var(--green);
+	font-size: 21px;
+	margin: 0 0 12px;
+}
+
+.dashboard-card p {
+	color: var(--text-light);
+	font-size: 15px;
+	font-weight: normal;
+	margin: 0;
+	line-height: 1.6;
+}
+
+/* Responsive Dashboard */
+@media ( max-width : 768px) {
+	.dashboard-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media ( max-width : 500px) {
+	.dashboard-grid {
+		grid-template-columns: 1fr;
+	}
+} /* =====================================================
+   11. LOGIN PAGE
+===================================================== */
+.login-page {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 25px;
+	background: linear-gradient(135deg, #F8F5EC 0%, #FFF1C9 50%, #F6C85F 100%);
+}
+
+.login-container {
+	width: 100%;
+	max-width: 420px;
+}
+
+.login-card {
+	background: var(--white);
+	padding: 40px 35px;
+	border-radius: 15px;
+	box-shadow: 0 12px 35px rgba(36, 75, 54, 0.15);
+	border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.login-card h2 {
+	text-align: center;
+	color: var(--green);
+	margin-top: 0;
+	margin-bottom: 10px;
+	font-size: 27px;
+}
+
+.login-card p {
+	text-align: center;
+	color: var(--text-light);
+	margin-bottom: 28px;
+}
+
+.login-card input {
+	margin-bottom: 18px;
+}
+
+.login-card button, .login-card input[type="submit"] {
+	width: 100%;
+	margin-top: 10px;
+}
+
+.login-footer {
+	text-align: center;
+	color: var(--text-light);
+	margin-top: 22px;
+	font-size: 13px;
+}
+
+/* =====================================================
+   12. ERROR AND SUCCESS MESSAGES
+===================================================== */
+.error-message {
+	background: var(--danger-bg);
+	color: #A83232;
+	border: 1px solid #F2CACA;
+	border-radius: 7px;
+	padding: 12px 15px;
+	margin-bottom: 18px;
+	font-size: 14px;
+}
+
+.success-message {
+	background: var(--success-bg);
+	color: var(--success);
+	border: 1px solid #C5E5CE;
+	border-radius: 7px;
+	padding: 12px 15px;
+	margin-bottom: 18px;
+	font-size: 14px;
+	text-align: center;
+}
+
+.warning-message {
+	background: var(--warning-bg);
+	color: var(--warning);
+	border: 1px solid #F0DCA5;
+	border-radius: 7px;
+	padding: 12px 15px;
+	margin-bottom: 18px;
+}
+
+/* =====================================================
+   13. TABLE CONTAINER
+===================================================== */
+.table-container {
+	width: 100%;
+	overflow: hidden;
+}
+
+.table-container h2 {
+	margin-top: 0;
+	color: var(--green);
+}
+
+/* =====================================================
+   14. TABLE WRAPPER
+===================================================== */
+.table-wrapper {
+	width: 100%;
+	overflow-x: auto;
+	margin-top: 20px;
+}
+
+/* =====================================================
+   15. DATA TABLE
+===================================================== */
+.data-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--white);
+	min-width: 650px;
+}
+
+.data-table th {
+	background: var(--green);
+	color: var(--white);
+	padding: 15px;
+	text-align: left;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.data-table td {
+	padding: 14px 15px;
+	border-bottom: 1px solid var(--border);
+	color: var(--text);
+	font-size: 14px;
+}
+
+.data-table tbody tr {
+	transition: background 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+	background-color: #FFF9E9;
+}
+
+.data-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+/* =====================================================
+   16. PENDING RETURNS
+===================================================== */
+.pending-count {
+	display: inline-block;
+	background: var(--warning-bg);
+	color: var(--warning);
+	padding: 5px 12px;
+	border-radius: 20px;
+	font-weight: bold;
+	font-size: 13px;
+}
+
+.pending-status {
+	color: var(--danger);
+	font-weight: bold;
+}
+
+/* =====================================================
+   17. DAILY REPORT
+===================================================== */
+.report-date {
+	color: var(--text-light);
+	font-size: 14px;
+	margin-top: 10px;
+}
+
+.report-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	margin-top: 25px;
+}
+
+.report-card {
+	background: var(--white);
+	padding: 25px;
+	border-radius: 10px;
+	border: 1px solid var(--border);
+	box-shadow: var(--shadow);
+	text-align: center;
+}
+
+.report-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-hover);
+}
+
+.report-card h3 {
+	margin-top: 0;
+	margin-bottom: 12px;
+	color: var(--text-light);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.report-card p {
+	margin: 0;
+	font-size: 26px;
+	font-weight: bold;
+	color: var(--green);
+}
+
+/* =====================================================
+   18. RECEIPT
+===================================================== */
+.receipt-container {
+	max-width: 750px;
+	margin: 30px auto;
+	padding: 35px;
+}
+
+.receipt-container h2 {
+	text-align: center;
+	color: var(--green);
+	margin-top: 0;
+	margin-bottom: 25px;
+}
+
+.receipt-details {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 20px;
+}
+
+.receipt-details td {
+	padding: 13px;
+	border-bottom: 1px solid var(--border);
+}
+
+.receipt-details td:first-child {
+	color: var(--green);
+	font-weight: bold;
+	width: 45%;
+}
+
+.receipt-total {
+	background: #FFF5D9;
+	font-weight: bold;
+	color: var(--green);
+}
+
+.receipt-actions {
+	display: flex;
+	justify-content: center;
+	gap: 15px;
+	margin-top: 25px;
+	flex-wrap: wrap;
+}
+
+/* =====================================================
+   19. FOOTER
+===================================================== */
+.main-footer {
+	background: var(--green);
+	color: var(--white);
+	padding: 28px 20px;
+	text-align: center;
+	margin-top: 50px;
+}
+
+.footer-content h3 {
+	color: var(--primary-light);
+	margin-top: 0;
+	font-size: 19px;
+}
+
+.footer-content p {
+	color: #E1E9E2;
+	font-size: 14px;
+}
+
+.copyright {
+	margin-top: 18px;
+	padding-top: 15px;
+	border-top: 1px solid rgba(255, 255, 255, 0.15);
+	font-size: 12px !important;
+}
+
+/* =====================================================
+   20. LOGOUT BUTTON
+===================================================== */
+.logout-btn {
+	background-color: var(--danger);
+	color: var(--white) !important;
+	padding: 10px 16px;
+	border-radius: 6px;
+	text-decoration: none;
+	transition: background 0.25s ease;
+}
+
+.logout-btn:hover {
+	background-color: #A83232;
+	color: var(--white) !important;
+}
+
+/* =====================================================
+   21. REPORT FILTER
+===================================================== */
+.report-filter {
+	background: var(--white);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 20px;
+	margin-bottom: 25px;
+	box-shadow: var(--shadow);
+}
+
+.report-filter form {
+	display: flex;
+	align-items: end;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+
+.report-filter .form-group {
+	flex: 1;
+	min-width: 180px;
+	margin-bottom: 0;
+}
+
+/* =====================================================
+   22. LINKS
+===================================================== */
+.page-content a:not(.logout-btn):not(.dashboard-card), .table-container a
+	{
+	color: var(--green);
+}
+
+.page-content a:not(.logout-btn):not(.dashboard-card):hover,
+	.table-container a:hover {
+	color: var(--primary-dark);
+}
+
+/* =====================================================
+   23. SCROLLBAR
+===================================================== */
+::-webkit-scrollbar {
+	width: 9px;
+	height: 9px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+	background: #C9C2B1;
+	border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--green);
+}
+
+/* =====================================================
+   24. PRINT RECEIPT
+===================================================== */
+@media print {
+	body {
+		background: white;
+		color: black;
+	}
+	.main-header, .main-footer, .navbar, .receipt-actions, button {
+		display: none !important;
+	}
+	.receipt-container {
+		box-shadow: none;
+		border: 1px solid #CCCCCC;
+		margin: 0 auto;
+		max-width: 100%;
+	}
+	.receipt-container h2 {
+		color: black;
+	}
+	.receipt-total {
+		background: #EEEEEE !important;
+		color: black;
+	}
+}
+
+/* =====================================================
+   25. RESPONSIVE DESIGN
+===================================================== */
+@media ( max-width : 900px) {
+	.dashboard-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.report-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media ( max-width : 600px) {
+	body {
+		font-size: 14px;
+	}
+	.header-top {
+		padding: 18px;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.header-top h2 {
+		font-size: 20px;
+	}
+	.navbar {
+		padding: 10px;
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.navbar a {
+		width: 100%;
+	}
+	.navbar .logout-btn {
+		margin-left: 0;
+	}
+	.page-content {
+		width: 94%;
+		margin: 22px auto;
+	}
+	.form-container, .table-container, .receipt-container {
+		padding: 18px;
+	}
+	.dashboard-grid {
+		grid-template-columns: 1fr;
+	}
+	.report-grid {
+		grid-template-columns: 1fr;
+	}
+	.report-card {
+		padding: 22px;
+	}
+	.login-card {
+		padding: 30px 22px;
+	}
+	.receipt-container {
+		margin: 15px auto;
+	}
+	.receipt-actions {
+		flex-direction: column;
+	}
+	.receipt-actions button {
+		width: 100%;
+	}
+	.report-filter form {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+/* Login Error Message */
+.login-error {
+	background-color: #FCE8E8;
+	color: #B42318;
+	border: 1px solid #F3C2C2;
+	border-left: 4px solid #C94A4A;
+	padding: 10px 13px;
+	margin-bottom: 18px;
+	border-radius: 6px;
+	font-size: 13px;
+	text-align: center;
+	animation: errorFade 0.3s ease;
+}
+
+keyframes errorFade {from { opacity:0;
+	transform: translateY(-5px);
+}
+
+to {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+}
+
+/* =====================================================
+   DASHBOARD CARD LINK OVERRIDE
+===================================================== */
+.dashboard-grid a.dashboard-card, .dashboard-grid a.dashboard-card:link,
+	.dashboard-grid a.dashboard-card:visited, .dashboard-grid a.dashboard-card:hover,
+	.dashboard-grid a.dashboard-card:active {
+	text-decoration: none !important;
+	color: var(--green);
+}
+
+.dashboard-grid a.dashboard-card h3 {
+	color: var(--green);
+	font-size: 21px;
+	font-weight: bold;
+	text-decoration: none;
+	margin: 0 0 12px;
+}
+
+.dashboard-grid a.dashboard-card p {
+	color: var(--text-light);
+	font-size: 15px;
+	font-weight: normal;
+	text-decoration: none;
+	margin: 0;
+	line-height: 1.6;
+}
+
+
+/* =====================================================
+   TRANSACTION RECEIPT PAGE
+===================================================== */
+
+.receipt-container {
+    max-width: 750px;
+    width: 95%;
+    margin: 35px auto;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Receipt Header */
+
+.receipt-header {
+    text-align: center;
+    padding-bottom: 22px;
+    border-bottom: 2px dashed var(--border);
+    margin-bottom: 20px;
+}
+
+.receipt-header h2 {
+    color: var(--green);
+    font-size: 26px;
+    margin: 0 0 10px;
+}
+
+.receipt-header h3 {
+    color: var(--primary-dark);
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.receipt-header p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Receipt Details */
+
+.receipt-details {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.receipt-row span {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.receipt-row strong {
+    color: var(--green);
+    font-size: 14px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Total Deposit */
+
+.receipt-row.total-row {
+    background: #FFF5D9;
+    border: 1px solid #F1D58B;
+    border-radius: 7px;
+    margin-top: 12px;
+    padding: 17px 12px;
+}
+
+.receipt-row.total-row span,
+.receipt-row.total-row strong {
+    color: var(--green);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Receipt Footer */
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding: 18px 10px;
+    background: var(--green-light);
+    border-radius: 8px;
+}
+
+.receipt-footer p {
+    color: var(--green);
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+/* Receipt Actions */
+
+.receipt-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.receipt-actions .submit-btn {
+    text-decoration: none;
+}
+
+.back-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--green);
+    color: var(--white) !important;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+.back-link:hover {
+    background: var(--green-dark);
+    color: var(--white) !important;
+    transform: translateY(-2px);
+}
+
+/* Responsive Receipt */
+
+@media (max-width: 600px) {
+    .receipt-container {
+        padding: 20px 15px;
+    }
+
+    .receipt-header h2 {
+        font-size: 22px;
+    }
+
+    .receipt-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .receipt-row strong {
+        text-align: left;
+    }
+
+    .receipt-actions {
+        flex-direction: column;
+    }
+
+    .receipt-actions button,
+    .receipt-actions a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Print Receipt */
+
+@media print {
+    .receipt-container {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .receipt-actions {
+        display: none !important;
+    }
+
+    .receipt-footer {
+        background: #E6F0E7 !important;
+        print-color-adjust: exact;
+    }
+
+    .receipt-row.total-row {
+        background: #FFF5D9 !important;
+        print-color-adjust: exact;
+    }
+}
